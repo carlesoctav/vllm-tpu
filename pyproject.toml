@@ -1,0 +1,30 @@
+[project]
+name = "vllm-with-tpu"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "datasets>=4.4.2",
+    "tpu-inference",
+    "vllm",
+]
+
+[tool.uv.workspace]
+members = [
+    "packages/tpu-inference",
+    "packages/vllm",
+]
+
+[tool.uv.sources]
+tpu-inference = { workspace = true, editable = true }
+vllm = { workspace = true, editable = true }
+
+[tool.uv]
+override-dependencies = [
+    "runai-model-streamer[gcs,s3]>=0.15.3",
+]
+
+[tool.pyrefly]
+# project-includes = ["packages/tpu-inference", "packages/vllm"]
+# display-type-errors = "force-off"
+search-path = ["packages/tpu-inference", "packages/vllm" ]
+disable-type-errors-in-ide = true
